@@ -36,5 +36,19 @@ RSpec.describe ToyRobotSimulator do
 
       expect(output.string).to eq("2,2,EAST\n")
     end
+
+    it "turns LEFT and RIGHT" do
+      pending "LEFT and RIGHT are not implemented yet"
+
+      input = StringIO.new("PLACE 0,0,NORTH\nLEFT\nREPORT\n")
+      output = StringIO.new
+      ToyRobotSimulator.new(input:, output:).run
+      expect(output.string).to eq("0,0,WEST\n")
+
+      input = StringIO.new("PLACE 0,0,NORTH\nRIGHT\nREPORT\n")
+      output = StringIO.new
+      ToyRobotSimulator.new(input:, output:).run
+      expect(output.string).to eq("0,0,EAST\n")
+    end
   end
 end
