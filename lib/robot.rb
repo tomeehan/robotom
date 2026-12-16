@@ -6,6 +6,6 @@ class Robot
   end
 
   def place(position)
-    @position = position
+    @position = position if @table.include?(position)
   end
 end
