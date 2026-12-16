@@ -28,5 +28,13 @@ RSpec.describe ToyRobotSimulator do
 
       expect(output.string).to eq("")
     end
+
+    it "MOVE's" do
+      input = StringIO.new("PLACE 1,2,EAST\nMOVE\nREPORT\n")
+      output = StringIO.new
+      ToyRobotSimulator.new(input:, output:).run
+
+      expect(output.string).to eq("2,2,EAST\n")
+    end
   end
 end
