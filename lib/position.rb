@@ -12,4 +12,7 @@ class Position
   def to_s
     "#{x},#{y},#{direction}"
   end
+
+  def move
+  end
 end

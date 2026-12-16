@@ -7,4 +7,7 @@ RSpec.describe Position do
       expect(position.to_s).to eq("0,0,NORTH")
     end
   end
+
+  describe "#move" do
+  end
 end
