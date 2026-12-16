@@ -20,5 +20,11 @@ RSpec.describe Position do
 
       expect(position.move.to_s).to eq("1,0,EAST")
     end
+
+    it "moves EAST" do
+      position = Position.new(x: 0, y: 1, direction: "SOUTH")
+
+      expect(position.move.to_s).to eq("0,0,SOUTH")
+    end
   end
 end
