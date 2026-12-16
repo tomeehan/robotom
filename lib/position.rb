@@ -27,4 +27,10 @@ class Position
     next_direction = DIRECTIONS[index - 1]
     Position.new(x:, y:, direction: next_direction)
   end
+
+  def right
+    index = DIRECTIONS.index(direction)
+    next_direction = DIRECTIONS[index + 1]
+    Position.new(x:, y:, direction: next_direction)
+  end
 end
