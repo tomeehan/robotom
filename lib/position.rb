@@ -16,6 +16,7 @@ class Position
   def move
     case direction
     when "NORTH" then Position.new(x:, y: y + 1, direction:)
+    when "EAST" then Position.new(x: x + 1, y:, direction:)
     end
   end
 end
