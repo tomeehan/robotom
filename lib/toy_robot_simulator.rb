@@ -20,6 +20,10 @@ class ToyRobotSimulator
         @output.puts(@robot.position) if @robot.position
       when "MOVE"
         @robot.move
+      when "LEFT"
+        @robot.left
+      when "RIGHT"
+        @robot.right
       else
         @output.puts "Unknown command"
       end
@@ -29,13 +33,14 @@ class ToyRobotSimulator
   private
 
   def place(arguements)
+    return if arguements.nil?
+
     x, y, direction = arguements.split(",")
     position = Position.new(
       x: x.to_i,
       y: y.to_i,
       direction:
     )
-    return if arguements.nil?
     return if !Position::DIRECTIONS.include?(position.direction)
     @robot.place(position)
   end

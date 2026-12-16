@@ -1,5 +1,5 @@
 class Position
-  DIRECTIONS = %w[NORTH EAST SOUTH WEST]
+  DIRECTIONS = %w[NORTH EAST SOUTH WEST].freeze
 
   attr_reader :x, :y, :direction
 
@@ -20,5 +20,17 @@ class Position
     when "SOUTH" then Position.new(x: x, y: y - 1, direction:)
     when "WEST" then Position.new(x: x - 1, y: y, direction:)
     end
+  end
+
+  def left
+    index = DIRECTIONS.index(direction)
+    next_direction = DIRECTIONS[index - 1]
+    Position.new(x:, y:, direction: next_direction)
+  end
+
+  def right
+    index = DIRECTIONS.index(direction)
+    next_direction = DIRECTIONS[index + 1]
+    Position.new(x:, y:, direction: next_direction)
   end
 end
