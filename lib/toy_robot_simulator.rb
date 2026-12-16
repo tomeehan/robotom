@@ -3,8 +3,6 @@ require_relative "robot"
 require_relative "table"
 
 class ToyRobotSimulator
-  COMMANDS = %w[]
-
   def initialize(input:, output:)
     @input = input
     @output = output
@@ -13,9 +11,12 @@ class ToyRobotSimulator
 
   def run
     @input.each_line do |line|
-      command = line.split.first
+      command, arguements = line.split
 
-      if !COMMANDS.include?(command)
+      case command
+      when "PLACE"
+        place(arguements)
+      else
         @output.puts "Unknown command"
       end
     end
