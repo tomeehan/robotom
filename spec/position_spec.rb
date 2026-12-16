@@ -33,4 +33,12 @@ RSpec.describe Position do
       expect(position.move.to_s).to eq("0,0,WEST")
     end
   end
+
+  describe "#left" do
+    it "rotates anticlockise" do # e.g. NORTH to WEST
+      position = Position.new(x: 0, y: 0, direction: "NORTH")
+
+      expect(position.left.to_s).to eq("0,0,WEST")
+    end
+  end
 end

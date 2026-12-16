@@ -21,4 +21,10 @@ class Position
     when "WEST" then Position.new(x: x - 1, y: y, direction:)
     end
   end
+
+  def left
+    index = DIRECTIONS.index(direction)
+    next_direction = DIRECTIONS[index - 1]
+    Position.new(x:, y:, direction: next_direction)
+  end
 end
