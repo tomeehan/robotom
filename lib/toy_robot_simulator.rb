@@ -22,6 +22,8 @@ class ToyRobotSimulator
         @robot.move
       when "LEFT"
         @robot.left
+      when "RIGHT"
+        @robot.right
       else
         @output.puts "Unknown command"
       end

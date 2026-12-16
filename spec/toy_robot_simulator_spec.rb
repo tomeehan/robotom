@@ -43,7 +43,6 @@ RSpec.describe ToyRobotSimulator do
       ToyRobotSimulator.new(input:, output:).run
       expect(output.string).to eq("0,0,WEST\n")
 
-      pending "RIGHT are not implemented yet"
       input = StringIO.new("PLACE 0,0,NORTH\nRIGHT\nREPORT\n")
       output = StringIO.new
       ToyRobotSimulator.new(input:, output:).run
