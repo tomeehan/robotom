@@ -16,6 +16,8 @@ class ToyRobotSimulator
       case command
       when "PLACE"
         place(arguements)
+      when "REPORT"
+        @output.puts(@robot.position) if @robot.position
       else
         @output.puts "Unknown command"
       end

@@ -17,7 +17,7 @@ RSpec.describe ToyRobotSimulator do
       input = StringIO.new("PLACE 1,2,EAST\nREPORT\n")
       output = StringIO.new
       ToyRobotSimulator.new(input:, output:).run
-      pending "REPORT is not implemented yet"
+
       expect(output.string).to eq("1,2,EAST\n")
     end
   end
