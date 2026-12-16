@@ -57,4 +57,14 @@ RSpec.describe Robot do
       expect(robot.position.to_s).to eq("0,0,WEST")
     end
   end
+
+  describe "#right" do
+    it "rotates right" do
+      robot = Robot.new(table: Table.new)
+      robot.place(Position.new(x: 0, y: 0, direction: "NORTH"))
+
+      robot.right
+      expect(robot.position.to_s).to eq("0,0,EAST")
+    end
+  end
 end
