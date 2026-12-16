@@ -10,3 +10,7 @@
 ```
 bin/toy_robot_simulator
 ```
+
+The examples from the brief
+
+![The three examples from the brief, run in a terminal](example.png)

@@ -15,8 +15,8 @@
 
 ## 3. Move the robot
 
-- [ ] Implement `MOVE` (if the destination is valid)
+- [x] Implement `MOVE` (if the destination is valid)
 
 ## 4. Turn the 
 
-- [ ] Implement `LEFT` and `RIGHT`
+- [x] Implement `LEFT` and `RIGHT`
