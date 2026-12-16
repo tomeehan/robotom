@@ -6,7 +6,7 @@ class Robot
   end
 
   def move
-    place(position.move)
+    place(position.move) if position
   end
 
   def place(position)

@@ -40,5 +40,11 @@ RSpec.describe Robot do
       robot.move
       expect(robot.position.to_s).to eq("0,1,NORTH")
     end
+
+    it "does not move if there is no position" do
+      robot = Robot.new(table: Table.new)
+      robot.move
+      expect(robot.position).to be_nil
+    end
   end
 end
