@@ -1,9 +1,9 @@
 # Planning
 
 ## 1. Read commands from standard input
-- [ ] ToyRobotSimulator and `#run`
-- [ ] bin/toy_robot that reads $stdin and calls 
-- [ ] Unknown commands print 'Unkown command'
+- [x] ToyRobotSimulator and `#run`
+- [x] bin/toy_robot that reads $stdin and calls 
+- [x] Unknown commands print 'Unkown command'
 
 ## 2. Place the robot and report its position
 
