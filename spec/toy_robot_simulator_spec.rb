@@ -12,5 +12,21 @@ RSpec.describe ToyRobotSimulator do
         expect(output.string).to eq("Unknown command\n")
       end
     end
+
+    it "PLACE's and REPORT's" do
+      input = StringIO.new("PLACE 1,2,EAST\nREPORT\n")
+      output = StringIO.new
+      ToyRobotSimulator.new(input:, output:).run
+
+      expect(output.string).to eq("1,2,EAST\n")
+    end
+
+    it "ignores a PLACE with an invalid direction" do
+      input = StringIO.new("PLACE 1,1,AN_INVALID_DIRECTION\nREPORT\n")
+      output = StringIO.new
+      ToyRobotSimulator.new(input:, output:).run
+
+      expect(output.string).to eq("")
+    end
   end
 end

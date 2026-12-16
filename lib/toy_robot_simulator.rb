@@ -1,18 +1,40 @@
-class ToyRobotSimulator
-  COMMANDS = %w[]
+require_relative "position"
+require_relative "robot"
+require_relative "table"
 
+class ToyRobotSimulator
   def initialize(input:, output:)
     @input = input
     @output = output
+    @robot = Robot.new(table: Table.new)
   end
 
   def run
     @input.each_line do |line|
-      command = line.split.first
+      command, arguements = line.split
 
-      if !COMMANDS.include?(command)
+      case command
+      when "PLACE"
+        place(arguements)
+      when "REPORT"
+        @output.puts(@robot.position) if @robot.position
+      else
         @output.puts "Unknown command"
       end
     end
+  end
+
+  private
+
+  def place(arguements)
+    x, y, direction = arguements.split(",")
+    position = Position.new(
+      x: x.to_i,
+      y: y.to_i,
+      direction:
+    )
+    return if arguements.nil?
+    return if !Position::DIRECTIONS.include?(position.direction)
+    @robot.place(position)
   end
 end
