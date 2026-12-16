@@ -20,6 +20,8 @@ class ToyRobotSimulator
         @output.puts(@robot.position) if @robot.position
       when "MOVE"
         @robot.move
+      when "LEFT"
+        @robot.left
       else
         @output.puts "Unknown command"
       end
