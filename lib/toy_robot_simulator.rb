@@ -33,13 +33,14 @@ class ToyRobotSimulator
   private
 
   def place(arguements)
+    return if arguements.nil?
+
     x, y, direction = arguements.split(",")
     position = Position.new(
       x: x.to_i,
       y: y.to_i,
       direction:
     )
-    return if arguements.nil?
     return if !Position::DIRECTIONS.include?(position.direction)
     @robot.place(position)
   end
