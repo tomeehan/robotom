@@ -1,9 +1,14 @@
+require_relative "position"
+require_relative "robot"
+require_relative "table"
+
 class ToyRobotSimulator
   COMMANDS = %w[]
 
   def initialize(input:, output:)
     @input = input
     @output = output
+    @robot = Robot.new(table: Table.new)
   end
 
   def run
@@ -14,5 +19,17 @@ class ToyRobotSimulator
         @output.puts "Unknown command"
       end
     end
+  end
+
+  private
+
+  def place(arguements)
+    x, y, direction = arguements.split(",")
+    position = Position.new(
+      x: x.to_i,
+      y: y.to_i,
+      direction:
+    )
+    @robot.place(position)
   end
 end
