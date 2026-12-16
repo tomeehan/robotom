@@ -18,6 +18,8 @@ class ToyRobotSimulator
         place(arguements)
       when "REPORT"
         @output.puts(@robot.position) if @robot.position
+      when "MOVE"
+        @robot.move
       else
         @output.puts "Unknown command"
       end
