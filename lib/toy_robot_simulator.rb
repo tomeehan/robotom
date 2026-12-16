@@ -33,6 +33,8 @@ class ToyRobotSimulator
       y: y.to_i,
       direction:
     )
+    return if arguements.nil?
+    return if !Position::DIRECTIONS.include?(position.direction)
     @robot.place(position)
   end
 end

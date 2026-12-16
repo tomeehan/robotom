@@ -20,5 +20,13 @@ RSpec.describe ToyRobotSimulator do
 
       expect(output.string).to eq("1,2,EAST\n")
     end
+
+    it "ignores a PLACE with an invalid direction" do
+      input = StringIO.new("PLACE 1,1,AN_INVALID_DIRECTION\nREPORT\n")
+      output = StringIO.new
+      ToyRobotSimulator.new(input:, output:).run
+
+      expect(output.string).to eq("")
+    end
   end
 end

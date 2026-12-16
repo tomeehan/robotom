@@ -1,4 +1,6 @@
 class Position
+  DIRECTIONS = %w[NORTH EAST SOUTH WEST]
+
   attr_reader :x, :y, :direction
 
   def initialize(x:, y:, direction:)
