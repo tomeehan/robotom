@@ -4,4 +4,8 @@ class Robot
   def initialize(table:)
     @table = table
   end
+
+  def place(position)
+    @position = position
+  end
 end
