@@ -9,5 +9,10 @@ RSpec.describe Position do
   end
 
   describe "#move" do
+    it "moves NORTH" do
+      position = Position.new(x: 0, y: 0, direction: "NORTH")
+
+      expect(position.move.to_s).to eq("0,1,NORTH")
+    end
   end
 end
