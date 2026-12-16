@@ -1,4 +1,6 @@
 class ToyRobotSimulator
+  COMMANDS = %w[]
+
   def initialize(input:, output:)
     @input = input
     @output = output
@@ -6,7 +8,11 @@ class ToyRobotSimulator
 
   def run
     @input.each_line do |line|
-      @output.puts "Hello world"
+      command = line.split.first
+
+      if !COMMANDS.include?(command)
+        @output.puts "Unknown command"
+      end
     end
   end
 end

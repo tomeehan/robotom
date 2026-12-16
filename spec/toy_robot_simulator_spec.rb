@@ -3,12 +3,14 @@ require_relative "../lib/toy_robot_simulator"
 
 RSpec.describe ToyRobotSimulator do
   describe "#run" do
-    it "prints something" do
-      input = StringIO.new
-      output = StringIO.new
-      ToyRobotSimulator.new(input:, output:).run
+    context "when the command is not recognised" do
+      it "prints 'Unknown command'" do
+        input = StringIO.new("FAKE COMMAND")
+        output = StringIO.new
+        ToyRobotSimulator.new(input:, output:).run
 
-      expect(output.string).to eq("Hello world\n")
+        expect(output.string).to eq("Unknown command\n")
+      end
     end
   end
 end
