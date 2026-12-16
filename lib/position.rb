@@ -18,6 +18,7 @@ class Position
     when "NORTH" then Position.new(x:, y: y + 1, direction:)
     when "EAST" then Position.new(x: x + 1, y:, direction:)
     when "SOUTH" then Position.new(x: x, y: y - 1, direction:)
+    when "WEST" then Position.new(x: x - 1, y: y, direction:)
     end
   end
 end
