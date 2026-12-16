@@ -31,4 +31,14 @@ RSpec.describe Robot do
       expect(robot.position).to be_nil
     end
   end
+
+  describe "#move" do
+    it "moves one square" do
+      robot = Robot.new(table: Table.new)
+      robot.place(Position.new(x: 0, y: 0, direction: "NORTH"))
+
+      robot.move
+      expect(robot.position.to_s).to eq("0,1,NORTH")
+    end
+  end
 end

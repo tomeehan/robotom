@@ -5,6 +5,10 @@ class Robot
     @table = table
   end
 
+  def move
+    place(position.move)
+  end
+
   def place(position)
     @position = position if @table.include?(position)
   end
