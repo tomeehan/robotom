@@ -1,5 +1,5 @@
 class Position
-  DIRECTIONS = %w[NORTH EAST SOUTH WEST]
+  DIRECTIONS = %w[NORTH EAST SOUTH WEST].freeze
 
   attr_reader :x, :y, :direction
 
